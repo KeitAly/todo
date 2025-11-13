@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Connexion</ion-title>
+
+      <ion-button class="btn-sm" slot="end" routerLink="/inscription">S'inscrire</ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="d-flex align-items-center vh-100  justify-content-center" style="margin: 3%;">
+<div class="d-flex justify-content-center  align-items-center w-100 h-100 " >
+
+<ion-card class="p-4"  style="box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset; max-width: 400px ; max-width: 400px;">
+  <ion-card-header class="ion-text-center d-flex align-items-center flex-row justify-content-center">
+    <ion-avatar style="width: fit-content; height: fit-content;">
+      <img src="assets/logo.png" alt="Logo" />
+    </ion-avatar>
+
+
+  </ion-card-header>
+
+  <ion-card-content >
+      <form (ngSubmit)="onLogin()" class="w-100 h-100 d-flex flex-column justify-content-center gap-6 ">
+    <ion-item>
+      <ion-label position="floating" class="required">Email</ion-label>
+      <ion-input type="email" [(ngModel)]="email" name="email" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating" class="required">Mot de passe</ion-label>
+      <ion-input type="password" [(ngModel)]="password" name="password" required></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" class="ion-margin-top">
+         <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+       <span *ngIf="!loading">Se connecter</span>
+    </ion-button>
+
+  </form>
+  </ion-card-content>
+</ion-card>
+</div>
+</ion-content>
